@@ -69,14 +69,16 @@ func (p *Parser) Inline(currBlock ast.Node, data []byte) {
 const pkLength = 132
 const compressedPkPrefixLen = 3
 const systemMentionLength = 7
+const everyoneMentionTag = "0x00001"
 
 func getPublicKeyMention(data []byte, n int) (int, ast.Node) {
-	// need to start with 0x
-	if data[1] != '0' || data[2] != 'x' {
+	// need to start with 0x04: an uncompressed key (SEC1) always starts with 04,
+	// which also keeps "@0x00001" + hex text from being read as a key
+	if data[1] != '0' || data[2] != 'x' || data[3] != '0' || data[4] != '4' {
 		return 0, nil
 	}
 
-	i := 3
+	i := 5
 	for i < pkLength+1 {
 		if !isValidPublicKeyChar(data[i]) {
 			return 0, nil
@@ -84,10 +86,9 @@ func getPublicKeyMention(data []byte, n int) (int, ast.Node) {
 		i++
 	}
 
-	// Check there's a space
-	if n != pkLength+1 && !isValidTerminatingMentionChar(data[pkLength+1]) {
-		return 0, nil
-	}
+	// A public key has a fixed length, so it is self-delimiting: any character
+	// may follow it. Clients send a mention as "@" + key glued to whatever the
+	// user typed next, e.g. "(@0x…)" or "@0x…'s".
 
 	mention := &ast.Mention{}
 	mention.Literal = data[1 : pkLength+1]
@@ -116,28 +117,17 @@ func getCompressedPublicKeyMention(data []byte, n int) (int, ast.Node) {
 }
 
 func getSystemTagMention(data []byte, n int) (int, ast.Node) {
-	// need to start with 0x and can't end with 0
-	if data[1] != '0' || data[2] != 'x' || data[systemMentionLength] == '0' {
-		return 0, nil
-	}
-
-	i := 3
-	for i < systemMentionLength+1 {
-		if !isValidSystemTagChar(data[i]) {
-			return 0, nil
-		}
-		i++
-	}
-
-	// Check there's a space
-	if n != systemMentionLength+1 && !isValidTerminatingMentionChar(data[systemMentionLength+1]) {
+	// "everyone" (0x00001) is the only system tag. It has a fixed length and
+	// cannot be the start of a public key (uncompressed keys start with 0x04),
+	// so it is self-delimiting: any character may follow it, e.g. "@0x00001s".
+	if string(data[1:systemMentionLength+1]) != everyoneMentionTag {
 		return 0, nil
 	}
 
 	mention := &ast.Mention{}
 	mention.Literal = data[1 : systemMentionLength+1]
 
-	return i, mention
+	return systemMentionLength + 1, mention
 }
 
 func mention(p *Parser, data []byte, offset int) (int, ast.Node) {
