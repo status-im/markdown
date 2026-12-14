@@ -32,7 +32,7 @@ too short @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064
 +++
 pk followed by more hex @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0ddeee
 +++
-[{"type":"paragraph","children":[{"literal":"pk followed by more hex "},{"type":"mention","literal":"0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0ddee"},{"literal":"e"}]}]
+[{"type":"paragraph","children":[{"literal":"pk followed by more hex @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0ddeee"}]}]
 +++
 Invalid char @0x0n24a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1
 +++
@@ -150,9 +150,9 @@ Valid pk bracket [@0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123ec
 +++
 [{"type":"paragraph","children":[{"literal":"Valid pk bracket ["},{"type":"mention","literal":"0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1"},{"literal":"]"}]}]
 +++
-Valid pk letters @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1xyz
+pk followed by letters @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1xyz
 +++
-[{"type":"paragraph","children":[{"literal":"Valid pk letters "},{"type":"mention","literal":"0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1"},{"literal":"xyz"}]}]
+[{"type":"paragraph","children":[{"literal":"pk followed by letters @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1xyz"}]}]
 +++
 Two pks @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1@0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1
 +++
@@ -162,13 +162,13 @@ Valid systemMention closing paren (@0x00001)
 +++
 [{"type":"paragraph","children":[{"literal":"Valid systemMention closing paren ("},{"type":"mention","literal":"0x00001"},{"literal":")"}]}]
 +++
-Valid systemMention letter @0x00001s
+systemMention followed by letter @0x00001s
 +++
-[{"type":"paragraph","children":[{"literal":"Valid systemMention letter "},{"type":"mention","literal":"0x00001"},{"literal":"s"}]}]
+[{"type":"paragraph","children":[{"literal":"systemMention followed by letter @0x00001s"}]}]
 +++
-Valid systemMention digit @0x000012
+systemMention followed by digit @0x000012
 +++
-[{"type":"paragraph","children":[{"literal":"Valid systemMention digit "},{"type":"mention","literal":"0x00001"},{"literal":"2"}]}]
+[{"type":"paragraph","children":[{"literal":"systemMention followed by digit @0x000012"}]}]
 +++
 Other system tag followed by letters @0x12345abc
 +++
@@ -188,8 +188,40 @@ Other system tag at the end @0x00002
 +++
 Everyone followed by hex @0x00001aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 +++
-[{"type":"paragraph","children":[{"literal":"Everyone followed by hex "},{"type":"mention","literal":"0x00001"},{"literal":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}]
+[{"type":"paragraph","children":[{"literal":"Everyone followed by hex @0x00001aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}]
 +++
 Not starting with 0x04 @0x0524a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1
 +++
 [{"type":"paragraph","children":[{"literal":"Not starting with 0x04 @0x0524a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1"}]}]
++++
+pk followed by uppercase hex @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1F
++++
+[{"type":"paragraph","children":[{"literal":"pk followed by uppercase hex @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1F"}]}]
++++
+systemMention followed by address-like hex @0x00001f3a9c
++++
+[{"type":"paragraph","children":[{"literal":"systemMention followed by address-like hex @0x00001f3a9c"}]}]
++++
+systemMention followed by uppercase hex @0x00001F
++++
+[{"type":"paragraph","children":[{"literal":"systemMention followed by uppercase hex @0x00001F"}]}]
++++
+pk followed by apostrophe and letters @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1'abc
++++
+[{"type":"paragraph","children":[{"literal":"pk followed by apostrophe and letters "},{"type":"mention","literal":"0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1"},{"literal":"'abc"}]}]
++++
+systemMention followed by non-ASCII letter @0x00001ś
++++
+[{"type":"paragraph","children":[{"literal":"systemMention followed by non-ASCII letter @0x00001ś"}]}]
++++
+pk followed by non-ASCII letter @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1ż
++++
+[{"type":"paragraph","children":[{"literal":"pk followed by non-ASCII letter @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1ż"}]}]
++++
+systemMention followed by dash @0x00001-team
++++
+[{"type":"paragraph","children":[{"literal":"systemMention followed by dash "},{"type":"mention","literal":"0x00001"},{"literal":"-team"}]}]
++++
+pk followed by underscore @0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1_x
++++
+[{"type":"paragraph","children":[{"literal":"pk followed by underscore "},{"type":"mention","literal":"0x0424a68f89ba5fcd5e0640c1e1f591d561fa4125ca4e2a43592bc4123eca10ce064e522c254bb83079ba404327f6eafc01ec90a1444331fe769d3f3a7f90b0dde1"},{"literal":"_x"}]}]
