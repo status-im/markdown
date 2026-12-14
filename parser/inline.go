@@ -6,6 +6,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/btcsuite/btcd/btcutil/base58"
 	"github.com/status-im/markdown/ast"
@@ -71,6 +73,17 @@ const compressedPkPrefixLen = 3
 const systemMentionLength = 7
 const everyoneMentionTag = "0x00001"
 
+// isLetterOrDigitAt reports whether data[pos:] starts with a letter or a digit
+// (any script). A mention id must not be followed by one, so a longer word or
+// hex run (e.g. an address) is never cut into a mention.
+func isLetterOrDigitAt(data []byte, pos int) bool {
+	if pos >= len(data) {
+		return false
+	}
+	r, _ := utf8.DecodeRune(data[pos:])
+	return unicode.IsLetter(r) || unicode.IsDigit(r)
+}
+
 func getPublicKeyMention(data []byte, n int) (int, ast.Node) {
 	// need to start with 0x04: an uncompressed key (SEC1) always starts with 04,
 	// which also keeps "@0x00001" + hex text from being read as a key
@@ -86,9 +99,12 @@ func getPublicKeyMention(data []byte, n int) (int, ast.Node) {
 		i++
 	}
 
-	// A public key has a fixed length, so it is self-delimiting: any character
-	// may follow it. Clients send a mention as "@" + key glued to whatever the
-	// user typed next, e.g. "(@0x…)" or "@0x…'s".
+	// Clients send a mention as "@" + key glued to whatever the user typed
+	// next, e.g. "(@0x…)" or "@0x…'s", so anything but a letter or a digit
+	// may follow the key. A longer run is not a key and is left as plain text.
+	if isLetterOrDigitAt(data, pkLength+1) {
+		return 0, nil
+	}
 
 	mention := &ast.Mention{}
 	mention.Literal = data[1 : pkLength+1]
@@ -117,10 +133,14 @@ func getCompressedPublicKeyMention(data []byte, n int) (int, ast.Node) {
 }
 
 func getSystemTagMention(data []byte, n int) (int, ast.Node) {
-	// "everyone" (0x00001) is the only system tag. It has a fixed length and
-	// cannot be the start of a public key (uncompressed keys start with 0x04),
-	// so it is self-delimiting: any character may follow it, e.g. "@0x00001s".
+	// "everyone" (0x00001) is the only system tag. It cannot be the start of a
+	// public key (uncompressed keys start with 0x04). Anything but a letter or
+	// a digit may follow it, e.g. "(@0x00001)"; "@0x00001f3a9c" (e.g. an
+	// address) or "@0x00001s" is plain text, not a mention.
 	if string(data[1:systemMentionLength+1]) != everyoneMentionTag {
+		return 0, nil
+	}
+	if isLetterOrDigitAt(data, systemMentionLength+1) {
 		return 0, nil
 	}
 
